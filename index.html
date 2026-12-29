@@ -267,9 +267,9 @@ Convert between supported currencies and assets
 
 <div class="notice">
 <strong data-en="Important rate notice:" data-es="Aviso importante sobre las tasas:">Important rate notice:</strong>
-<span data-en="All values in this starter file are illustrative placeholders, not live, official, or executable market quotes. Cryptocurrency and metal values are also examples. Connect verified data providers before publishing or relying on rates."
-data-es="Todos los valores de este archivo inicial son ejemplos ilustrativos, no cotizaciones en vivo, oficiales ni ejecutables. Los valores de criptomonedas y metales también son ejemplos. Conecta proveedores de datos verificados antes de publicar o utilizar las tasas.">
-All values in this starter file are illustrative placeholders, not live, official, or executable market quotes. Cryptocurrency and metal values are also examples. Connect verified data providers before publishing or relying on rates.
+<span data-en="Cryptocurrency USD prices are fetched live from CoinGecko when available. Fiat-to-CUP and precious-metal values remain illustrative placeholders and are not live or official rates. CUP conversions involving crypto therefore use an illustrative USD/CUP rate."
+data-es="Los precios de criptomonedas en USD se obtienen en vivo de CoinGecko cuando están disponibles. Las tasas de monedas fiduciarias a CUP y los metales siguen siendo ejemplos, no tasas oficiales ni en vivo. Las conversiones de criptomonedas a CUP utilizan una tasa USD/CUP ilustrativa.">
+Cryptocurrency USD prices are fetched live from CoinGecko when available. Fiat-to-CUP and precious-metal values remain illustrative placeholders and are not live or official rates. CUP conversions involving crypto therefore use an illustrative USD/CUP rate.
 </span>
 </div>
 
@@ -277,7 +277,7 @@ All values in this starter file are illustrative placeholders, not live, officia
 <div class="section-head">
 <div>
 <h2 data-en="Reference values to CUP" data-es="Valores de referencia a CUP">Reference values to CUP</h2>
-<p data-en="Illustrative preview values · not live data" data-es="Valores de ejemplo · no son datos en vivo">Illustrative preview values · not live data</p>
+<p data-en="Crypto USD prices live · fiat/CUP and metals are illustrative" data-es="Cripto en USD en vivo · monedas/CUP y metales son ejemplos">Crypto USD prices live · fiat/CUP and metals are illustrative</p>
 </div>
 </div>
 <div class="rate-grid" id="rateGrid"></div>
@@ -421,6 +421,45 @@ from.value="USD";
 to.value="CUP";
 }
 
+
+// Live cryptocurrency prices are fetched through the Vercel backend.
+// The CoinGecko API key stays on the server in Vercel Environment Variables.
+const cryptoIds = {
+  BTC:"bitcoin",
+  ETH:"ethereum",
+  DOGE:"dogecoin",
+  SOL:"solana",
+  USDT:"tether",
+  LTC:"litecoin"
+};
+let cryptoUpdatedAt = null;
+let cryptoLive = false;
+
+async function loadLiveCrypto(){
+  const note = document.getElementById("rateNote");
+  try {
+    const response = await fetch("/api/crypto", {cache:"no-store"});
+    if(!response.ok) throw new Error("Crypto service unavailable");
+    const data = await response.json();
+
+    Object.keys(cryptoIds).forEach(code=>{
+      const price = Number(data[cryptoIds[code]]?.usd);
+      if(Number.isFinite(price) && price > 0){
+        assets[code].priceUSD = price;
+        // CUP equivalent is only an estimate until a verified USD/CUP source is connected.
+        assets[code].cup = price * assets.USD.cup;
+      }
+    });
+
+    cryptoUpdatedAt = data.updatedAt || new Date().toISOString();
+    cryptoLive = true;
+  } catch(error) {
+    cryptoLive = false;
+    console.warn("CubaDollar live crypto prices unavailable:", error);
+  }
+  render();
+}
+
 function render(){
 
 const a=from.value;
@@ -439,10 +478,14 @@ const output=fmt(converted)+" "+b;
 document.getElementById("result").value=output;
 document.getElementById("bigResult").textContent=output;
 
-document.getElementById("rateNote").textContent=
-lang==="es"
-?`Ejemplo: 1 ${a} = ${fmt(rate)} ${b}. No es una cotización en vivo.`
-:`Example: 1 ${a} = ${fmt(rate)} ${b}. Not a live quote.`;
+document.getElementById("rateNote").textContent =
+  (cryptoLive && (assets[a].group==="Crypto" || assets[b].group==="Crypto"))
+    ? (lang==="es"
+      ? `Precio cripto en USD en vivo; la conversión a CUP usa una tasa USD/CUP ilustrativa.`
+      : `Live crypto USD price; CUP conversion uses an illustrative USD/CUP rate.`)
+    : (lang==="es"
+      ? `Ejemplo: 1 ${a} = ${fmt(rate)} ${b}. No es una cotización en vivo.`
+      : `Example: 1 ${a} = ${fmt(rate)} ${b}. Not a live quote.`);
 
 document.getElementById("rateGrid").innerHTML=
 Object.keys(assets)
@@ -450,9 +493,13 @@ Object.keys(assets)
 .map(c=>`
 <article class="rate-card">
 <div class="currency">${assets[c].flag} ${c} · ${assets[c].name}</div>
-<div class="rate">${fmt(assets[c].cup)} CUP</div>
+<div class="rate">${assets[c].group==="Crypto" && assets[c].priceUSD
+  ? "$"+fmt(assets[c].priceUSD)+" USD"
+  : fmt(assets[c].cup)+" CUP"}</div>
 <div class="rate-caption">
-${lang==="es"?"por 1 "+c:"per 1 "+c} · ${assets[c].group}
+${assets[c].group==="Crypto"
+  ? (cryptoLive ? (lang==="es"?"precio en vivo · por 1 "+c:"live price · per 1 "+c) : (lang==="es"?"precio de ejemplo · por 1 "+c:"illustrative price · per 1 "+c))
+  : (lang==="es"?"por 1 "+c:"per 1 "+c)+" · "+assets[c].group}
 </div>
 </article>
 `).join("");
@@ -499,6 +546,7 @@ new Date().getFullYear();
 
 fillCurrencyMenus();
 render();
+loadLiveCrypto();
 
 </script>
 </body>
