@@ -1,72 +1,478 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="CubaDollar — understand major currency values in Cuban pesos (CUP).">
-<title>CubaDollar — Currency to Cuban Peso</title>
+<meta name="description" content="CubaDollar — Know Your Money's Value.">
+<meta name="theme-color" content="#10243a">
+<title>CubaDollar — Know Your Money’s Value</title>
+
 <style>
-:root{--navy:#10243a;--navy2:#183753;--green:#19a875;--mint:#e9f7f1;--ink:#182433;--muted:#667586;--line:#e5ebef;--bg:#f5f8fa;--white:#fff;--gold:#f2b84b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:var(--navy);color:white}.nav{max-width:1120px;margin:auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.5px}.mark{width:36px;height:36px;border-radius:11px;background:var(--green);display:grid;place-items:center;font-weight:900;font-size:18px}
-.navright{display:flex;align-items:center;gap:18px}.nav a{color:#d9e5ee;text-decoration:none;font-size:13px}.lang{border:1px solid #567087;color:white;background:transparent;border-radius:9px;padding:8px 11px;cursor:pointer}
-.hero{background:linear-gradient(120deg,var(--navy),#1a4560);color:white;padding:54px 24px 82px}.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
-.eyebrow{color:#82dfb9;font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-1.7px;margin:13px 0 17px;max-width:600px}.hero p{color:#d0dce5;max-width:520px;margin:0;font-size:16px}
-.panel{background:white;color:var(--ink);border-radius:18px;padding:23px;box-shadow:0 18px 50px #07182744}.panel-title{font-weight:800;font-size:18px;margin-bottom:4px}.panel-sub{font-size:12px;color:var(--muted);margin-bottom:20px}
-.field-label{font-size:12px;font-weight:700;color:#5d6d7b;margin:13px 0 7px;display:block}.amount-row{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden}.amount-row input{min-width:0;flex:1;border:0;padding:15px;font-size:22px;font-weight:700;outline:none}.amount-row select{border:0;border-left:1px solid var(--line);padding:0 12px;background:#f8fafb;font-weight:700;color:var(--navy);max-width:116px}.currency-line{display:flex;align-items:center;gap:9px}.currency-line .amount-row{flex:1;min-width:0}.swap-wrap{display:flex;justify-content:center;margin:9px 0}.swap-btn{border:1px solid #cfe5db;background:#edf8f3;color:#08774f;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer}.swap-btn:hover{background:#dff3e9}.currency-line select{min-width:92px}
-.converted{background:var(--mint);border:1px solid #d2eee1;border-radius:12px;padding:16px;margin-top:16px}.converted small{display:block;color:#467763;font-weight:700}.converted strong{display:block;color:#08774f;font-size:29px;letter-spacing:-.7px;margin-top:3px}.rate-note{font-size:11px;color:#597568;margin-top:5px}
-main{max-width:1120px;margin:-35px auto 0;padding:0 24px 55px;position:relative}.notice{background:#fff8e8;border:1px solid #f5e2b9;color:#73551c;padding:12px 15px;border-radius:11px;font-size:12px;margin:0 0 28px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 15px}.section-head h2{margin:0;font-size:22px;letter-spacing:-.5px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
-.rate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.rate-card{background:white;border:1px solid var(--line);border-radius:13px;padding:16px}.currency{font-size:13px;color:var(--muted);font-weight:700}.rate{font-size:19px;font-weight:800;margin-top:7px;color:var(--navy)}.rate-caption{font-size:11px;color:#82909c;margin-top:2px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.feature{background:white;border:1px solid var(--line);border-radius:14px;padding:19px}.feature-icon{width:35px;height:35px;border-radius:10px;background:#edf7f3;color:#12845b;display:grid;place-items:center;font-weight:900}.feature h3{font-size:15px;margin:12px 0 5px}.feature p{font-size:12px;color:var(--muted);margin:0}
-footer{background:#0d2033;color:#c3d0da;padding:28px 24px}.foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}.foot strong{color:white}
-@media(max-width:800px){.hero-inner{grid-template-columns:1fr;gap:28px}.hero{padding:40px 20px 65px}.rate-grid{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}.nav{padding:15px 18px}.nav a{display:none}}
-@media(max-width:430px){main{padding-left:16px;padding-right:16px}.hero{padding-left:16px;padding-right:16px}.panel{padding:18px}.rate-grid{gap:9px}.rate-card{padding:13px}.amount-row input{font-size:19px}.amount-row select{max-width:105px}}
+:root{
+--navy:#10243a;
+--navy2:#183753;
+--green:#19a875;
+--mint:#e9f7f1;
+--ink:#182433;
+--muted:#667586;
+--line:#e5ebef;
+--bg:#f5f8fa;
+--white:#fff;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif
+}
+header{background:var(--navy);color:white}
+.nav{
+max-width:1120px;margin:auto;padding:20px 24px;
+display:flex;align-items:center;justify-content:space-between;gap:16px
+}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px}
+.mark{
+width:36px;height:36px;border-radius:11px;background:var(--green);
+display:grid;place-items:center;font-weight:900;font-size:18px
+}
+.navright{display:flex;align-items:center;gap:18px}
+.nav a{color:#d9e5ee;text-decoration:none;font-size:13px}
+.lang{
+border:1px solid #567087;color:white;background:transparent;
+border-radius:9px;padding:8px 11px;cursor:pointer
+}
+.hero{
+background:linear-gradient(120deg,var(--navy),#1a4560);
+color:white;padding:54px 24px 82px
+}
+.hero-inner{
+max-width:1120px;margin:auto;
+display:grid;grid-template-columns:1.05fr .95fr;
+gap:45px;align-items:center
+}
+.eyebrow{
+color:#82dfb9;font-size:12px;font-weight:800;
+letter-spacing:1.4px;text-transform:uppercase
+}
+.hero h1{
+font-size:clamp(34px,5vw,54px);line-height:1.08;
+letter-spacing:-1.7px;margin:13px 0 17px;max-width:600px
+}
+.hero p{color:#d0dce5;max-width:520px;margin:0;font-size:16px}
+.panel{
+background:white;color:var(--ink);border-radius:18px;
+padding:23px;box-shadow:0 18px 50px #07182744
+}
+.panel-title{font-weight:800;font-size:18px;margin-bottom:4px}
+.panel-sub{font-size:12px;color:var(--muted);margin-bottom:20px}
+.field-label{
+font-size:12px;font-weight:700;color:#5d6d7b;
+margin:13px 0 7px;display:block
+}
+.amount-row{
+display:flex;border:1px solid var(--line);
+border-radius:11px;overflow:hidden
+}
+.amount-row input{
+min-width:0;flex:1;border:0;padding:15px;
+font-size:22px;font-weight:700;outline:none
+}
+.amount-row select{
+border:0;border-left:1px solid var(--line);
+padding:0 10px;background:#f8fafb;
+font-weight:700;color:var(--navy);
+max-width:175px;min-width:110px
+}
+.swap-wrap{display:flex;justify-content:center;margin:9px 0}
+.swap-btn{
+border:1px solid #cfe5db;background:#edf8f3;color:#08774f;
+border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer
+}
+.swap-btn:hover{background:#dff3e9}
+.converted{
+background:var(--mint);border:1px solid #d2eee1;
+border-radius:12px;padding:16px;margin-top:16px
+}
+.converted small{display:block;color:#467763;font-weight:700}
+.converted strong{
+display:block;color:#08774f;font-size:29px;
+letter-spacing:-.7px;margin-top:3px;overflow-wrap:anywhere
+}
+.rate-note{font-size:11px;color:#597568;margin-top:5px}
+main{
+max-width:1120px;margin:-35px auto 0;
+padding:0 24px 55px;position:relative
+}
+.notice{
+background:#fff8e8;border:1px solid #f5e2b9;
+color:#73551c;padding:12px 15px;border-radius:11px;
+font-size:12px;margin:0 0 28px
+}
+.section-head{
+display:flex;justify-content:space-between;
+align-items:end;gap:12px;margin:28px 0 15px
+}
+.section-head h2{margin:0;font-size:22px;letter-spacing:-.5px}
+.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.rate-grid{
+display:grid;grid-template-columns:repeat(4,1fr);gap:12px
+}
+.rate-card{
+background:white;border:1px solid var(--line);
+border-radius:13px;padding:16px
+}
+.currency{font-size:13px;color:var(--muted);font-weight:700}
+.rate{
+font-size:19px;font-weight:800;margin-top:7px;
+color:var(--navy);overflow-wrap:anywhere
+}
+.rate-caption{font-size:11px;color:#82909c;margin-top:2px}
+.features{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:14px;margin-top:28px
+}
+.feature{
+background:white;border:1px solid var(--line);
+border-radius:14px;padding:19px
+}
+.feature-icon{
+width:35px;height:35px;border-radius:10px;
+background:#edf7f3;color:#12845b;
+display:grid;place-items:center;font-weight:900
+}
+.feature h3{font-size:15px;margin:12px 0 5px}
+.feature p{font-size:12px;color:var(--muted);margin:0}
+footer{background:#0d2033;color:#c3d0da;padding:28px 24px}
+.foot{
+max-width:1120px;margin:auto;display:flex;
+justify-content:space-between;gap:20px;
+flex-wrap:wrap;font-size:12px
+}
+.foot strong{color:white}
+@media(max-width:800px){
+.hero-inner{grid-template-columns:1fr;gap:28px}
+.hero{padding:40px 20px 65px}
+.rate-grid{grid-template-columns:repeat(2,1fr)}
+.features{grid-template-columns:1fr}
+.nav{padding:15px 18px}
+.nav a{display:none}
+}
+@media(max-width:430px){
+main{padding-left:16px;padding-right:16px}
+.hero{padding-left:16px;padding-right:16px}
+.panel{padding:18px}
+.rate-grid{gap:9px}
+.rate-card{padding:13px}
+.amount-row input{font-size:19px}
+.amount-row select{max-width:145px;min-width:100px;font-size:12px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="nav"><div class="brand"><div class="mark">C</div><span>CubaDollar</span></div><div class="navright"><a href="#rates" data-en="Exchange rates" data-es="Tasas de cambio">Exchange rates</a><a href="#about" data-en="About" data-es="Acerca de">About</a><button class="lang" id="langBtn" type="button">ES</button></div></div></header>
-<section class="hero"><div class="hero-inner"><div><div class="eyebrow" data-en="Currency information for Cuba" data-es="Información cambiaria para Cuba">Currency information for Cuba</div><h1 data-en="Know Your Money’s Value." data-es="Conoce el valor de tu dinero.">Know Your Money’s Value.</h1><p data-en="Convert major world currencies to Cuban pesos in one simple place. Clear information, transparent rate labels, and tools built for everyday decisions." data-es="Convierte las principales monedas del mundo a pesos cubanos en un solo lugar. Información clara, tasas identificadas con transparencia y herramientas para tus decisiones diarias.">Convert major world currencies to Cuban pesos in one simple place. Clear information, transparent rate labels, and tools built for everyday decisions.</p></div>
-<div class="panel"><div class="panel-title" data-en="Currency converter" data-es="Convertidor de monedas">Currency converter</div><div class="panel-sub" data-en="Convert between supported world currencies" data-es="Convierte entre las monedas disponibles">Convert between supported world currencies</div>
-<label class="field-label" for="amount" data-en="AMOUNT" data-es="CANTIDAD">AMOUNT</label><div class="currency-line"><div class="amount-row"><input id="amount" type="number" min="0" step="any" value="100"><select id="fromCurrency" aria-label="From currency"></select></div></div>
-<div class="swap-wrap"><button class="swap-btn" id="swapBtn" type="button" aria-label="Switch currencies">⇅ <span data-en="SWITCH CURRENCIES" data-es="INTERCAMBIAR MONEDAS">SWITCH CURRENCIES</span></button></div>
-<label class="field-label" for="toCurrency" data-en="TO" data-es="A">TO</label><div class="amount-row"><input id="result" type="text" value="—" readonly aria-label="Converted amount"><select id="toCurrency" aria-label="To currency"></select></div>
-<div class="converted"><small data-en="CONVERSION RATE (ILLUSTRATIVE)" data-es="TASA DE CONVERSIÓN (ILUSTRATIVA)">CONVERSION RATE (ILLUSTRATIVE)</small><div class="rate-note" id="rateNote">Demo rate only — not a live exchange quote.</div></div>
-</div></div></section>
-<main><div class="notice"><strong data-en="Prototype notice:" data-es="Aviso de prototipo:">Prototype notice:</strong> <span data-en="Exchange values shown here are sample placeholders, not live or official rates. A verified data source must be connected before publishing rates for public use." data-es="Los valores mostrados son ejemplos, no tasas oficiales ni en tiempo real. Hay que conectar una fuente de datos verificada antes de publicar tasas para uso público.">Exchange values shown here are sample placeholders, not live or official rates. A verified data source must be connected before publishing rates for public use.</span></div>
-<section id="rates"><div class="section-head"><div><h2 data-en="Major currencies to CUP" data-es="Principales monedas a CUP">Major currencies to CUP</h2><p data-en="Illustrative preview rates · replace with verified data" data-es="Tasas de ejemplo · reemplazar con datos verificados">Illustrative preview rates · replace with verified data</p></div></div><div class="rate-grid" id="rateGrid"></div></section>
-<section id="about"><div class="section-head"><div><h2 data-en="Built for clear decisions" data-es="Hecho para decisiones claras">Built for clear decisions</h2><p data-en="A straightforward starting point for understanding currency values." data-es="Un punto de partida sencillo para entender el valor de las monedas.">A straightforward starting point for understanding currency values.</p></div></div><div class="features"><article class="feature"><div class="feature-icon">↔</div><h3 data-en="Simple conversion" data-es="Conversión sencilla">Simple conversion</h3><p data-en="Quickly compare major currencies against the Cuban peso." data-es="Compara rápidamente las principales monedas con el peso cubano.">Quickly compare major currencies against the Cuban peso.</p></article><article class="feature"><div class="feature-icon">◎</div><h3 data-en="Transparent rate labels" data-es="Tasas transparentes">Transparent rate labels</h3><p data-en="Clearly distinguish official, reference, and independently sourced market rates." data-es="Distingue claramente las tasas oficiales, de referencia y de mercado obtenidas independientemente.">Clearly distinguish official, reference, and independently sourced market rates.</p></article><article class="feature"><div class="feature-icon">◷</div><h3 data-en="Rate history" data-es="Historial de tasas">Rate history</h3><p data-en="A planned view of how rates change over time, with source and update timestamps." data-es="Una vista planificada de cómo cambian las tasas, con fuente y hora de actualización.">A planned view of how rates change over time, with source and update timestamps.</p></article></div></section></main>
-<footer><div class="foot"><div><strong>CubaDollar</strong><br><span data-en="Currency information for a connected Cuba." data-es="Información cambiaria para una Cuba conectada.">Currency information for a connected Cuba.</span></div><div>© <span id="year"></span> CubaDollar · <span data-en="For information only" data-es="Solo con fines informativos">For information only</span></div></div></footer>
+
+<header>
+<div class="nav">
+<div class="brand">
+<div class="mark">C</div>
+<span>CubaDollar</span>
+</div>
+<div class="navright">
+<a href="#rates" data-en="Exchange rates" data-es="Tasas de cambio">Exchange rates</a>
+<a href="#about" data-en="About" data-es="Acerca de">About</a>
+<button class="lang" id="langBtn" type="button">ES</button>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-inner">
+
+<div>
+<div class="eyebrow" data-en="Currency information for Cuba" data-es="Información cambiaria para Cuba">Currency information for Cuba</div>
+
+<h1 data-en="Know Your Money’s Value." data-es="Conoce el valor de tu dinero.">Know Your Money’s Value.</h1>
+
+<p data-en="Convert world currencies, selected cryptocurrencies, gold and silver in one simple place. Clear information and transparent rate labels for everyday decisions."
+data-es="Convierte monedas del mundo, algunas criptomonedas, oro y plata en un solo lugar. Información clara y tasas identificadas con transparencia para tus decisiones diarias.">
+Convert world currencies, selected cryptocurrencies, gold and silver in one simple place. Clear information and transparent rate labels for everyday decisions.
+</p>
+</div>
+
+<div class="panel">
+<div class="panel-title" data-en="Currency converter" data-es="Convertidor de monedas">Currency converter</div>
+
+<div class="panel-sub" data-en="Convert between supported currencies and assets" data-es="Convierte entre las monedas y activos disponibles">
+Convert between supported currencies and assets
+</div>
+
+<label class="field-label" for="amount" data-en="AMOUNT" data-es="CANTIDAD">AMOUNT</label>
+
+<div class="amount-row">
+<input id="amount" type="number" min="0" step="any" value="100" inputmode="decimal">
+<select id="fromCurrency" aria-label="From currency"></select>
+</div>
+
+<div class="swap-wrap">
+<button class="swap-btn" id="swapBtn" type="button">
+⇅ <span data-en="SWITCH CURRENCIES" data-es="INTERCAMBIAR MONEDAS">SWITCH CURRENCIES</span>
+</button>
+</div>
+
+<label class="field-label" for="toCurrency" data-en="TO" data-es="A">TO</label>
+
+<div class="amount-row">
+<input id="result" type="text" value="—" readonly aria-label="Converted amount">
+<select id="toCurrency" aria-label="To currency"></select>
+</div>
+
+<div class="converted">
+<small data-en="ESTIMATED CONVERSION" data-es="CONVERSIÓN ESTIMADA">ESTIMATED CONVERSION</small>
+<strong id="bigResult">—</strong>
+<div class="rate-note" id="rateNote">Illustrative demo values only — not a live exchange quote.</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<main>
+
+<div class="notice">
+<strong data-en="Important rate notice:" data-es="Aviso importante sobre las tasas:">Important rate notice:</strong>
+<span data-en="All values in this starter file are illustrative placeholders, not live, official, or executable market quotes. Cryptocurrency and metal values are also examples. Connect verified data providers before publishing or relying on rates."
+data-es="Todos los valores de este archivo inicial son ejemplos ilustrativos, no cotizaciones en vivo, oficiales ni ejecutables. Los valores de criptomonedas y metales también son ejemplos. Conecta proveedores de datos verificados antes de publicar o utilizar las tasas.">
+All values in this starter file are illustrative placeholders, not live, official, or executable market quotes. Cryptocurrency and metal values are also examples. Connect verified data providers before publishing or relying on rates.
+</span>
+</div>
+
+<section id="rates">
+<div class="section-head">
+<div>
+<h2 data-en="Reference values to CUP" data-es="Valores de referencia a CUP">Reference values to CUP</h2>
+<p data-en="Illustrative preview values · not live data" data-es="Valores de ejemplo · no son datos en vivo">Illustrative preview values · not live data</p>
+</div>
+</div>
+<div class="rate-grid" id="rateGrid"></div>
+</section>
+
+<section id="about">
+<div class="section-head">
+<div>
+<h2 data-en="Built for clear decisions" data-es="Hecho para decisiones claras">Built for clear decisions</h2>
+<p data-en="A straightforward starting point for understanding currency and asset values."
+data-es="Un punto de partida sencillo para entender el valor de monedas y activos.">
+A straightforward starting point for understanding currency and asset values.
+</p>
+</div>
+</div>
+
+<div class="features">
+
+<article class="feature">
+<div class="feature-icon">↔</div>
+<h3 data-en="Two-way conversion" data-es="Conversión en ambos sentidos">Two-way conversion</h3>
+<p data-en="Choose any supported pair and switch the direction instantly."
+data-es="Elige cualquier par disponible e intercambia la dirección al instante.">
+Choose any supported pair and switch the direction instantly.
+</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">◎</div>
+<h3 data-en="Transparent rate labels" data-es="Tasas transparentes">Transparent rate labels</h3>
+<p data-en="Keep official, reference, and independently sourced market rates clearly distinguished."
+data-es="Mantén claramente diferenciadas las tasas oficiales, de referencia y de mercado obtenidas independientemente.">
+Keep official, reference, and independently sourced market rates clearly distinguished.
+</p>
+</article>
+
+<article class="feature">
+<div class="feature-icon">◷</div>
+<h3 data-en="More asset types" data-es="Más tipos de activos">More asset types</h3>
+<p data-en="The currency list includes fiat currencies, crypto examples, gold and silver."
+data-es="La lista incluye monedas fiduciarias, ejemplos de criptomonedas, oro y plata.">
+The currency list includes fiat currencies, crypto examples, gold and silver.
+</p>
+</article>
+
+</div>
+</section>
+</main>
+
+<footer>
+<div class="foot">
+<div>
+<strong>CubaDollar</strong><br>
+<span data-en="Currency information for a connected Cuba." data-es="Información cambiaria para una Cuba conectada.">Currency information for a connected Cuba.</span>
+</div>
+<div>
+© <span id="year"></span> CubaDollar ·
+<span data-en="For information only" data-es="Solo con fines informativos">For information only</span>
+</div>
+</div>
+</footer>
+
 <script>
-// Illustrative demo values: CUP received for 1 unit of each currency.
-// These are placeholders, not live or official exchange rates.
-const demoRates={CUP:1,USD:300,EUR:325,CAD:215,GBP:380,MXN:17.5,BRL:55,CHF:345,JPY:2.05};
-const names={CUP:"Cuban Peso",USD:"US Dollar",EUR:"Euro",CAD:"Canadian Dollar",GBP:"British Pound",MXN:"Mexican Peso",BRL:"Brazilian Real",CHF:"Swiss Franc",JPY:"Japanese Yen"};
-const flags={CUP:"🇨🇺",USD:"🇺🇸",EUR:"🇪🇺",CAD:"🇨🇦",GBP:"🇬🇧",MXN:"🇲🇽",BRL:"🇧🇷",CHF:"🇨🇭",JPY:"🇯🇵"};
+// IMPORTANT:
+// These are illustrative placeholder values only.
+// They are NOT live or official exchange rates.
+// Values represent CUP for one unit of each currency or asset.
+
+const assets = {
+CUP:{name:"Cuban Peso",flag:"🇨🇺",group:"Fiat",cup:1},
+USD:{name:"US Dollar",flag:"🇺🇸",group:"Fiat",cup:300},
+EUR:{name:"Euro",flag:"🇪🇺",group:"Fiat",cup:325},
+AED:{name:"UAE Dirham",flag:"🇦🇪",group:"Fiat",cup:81.7},
+AUD:{name:"Australian Dollar",flag:"🇦🇺",group:"Fiat",cup:195},
+BRL:{name:"Brazilian Real",flag:"🇧🇷",group:"Fiat",cup:55},
+CAD:{name:"Canadian Dollar",flag:"🇨🇦",group:"Fiat",cup:215},
+CHF:{name:"Swiss Franc",flag:"🇨🇭",group:"Fiat",cup:345},
+CNY:{name:"Chinese Yuan",flag:"🇨🇳",group:"Fiat",cup:41.5},
+DKK:{name:"Danish Krone",flag:"🇩🇰",group:"Fiat",cup:43.5},
+GBP:{name:"British Pound",flag:"🇬🇧",group:"Fiat",cup:380},
+HKD:{name:"Hong Kong Dollar",flag:"🇭🇰",group:"Fiat",cup:38.4},
+INR:{name:"Indian Rupee",flag:"🇮🇳",group:"Fiat",cup:3.55},
+JPY:{name:"Japanese Yen",flag:"🇯🇵",group:"Fiat",cup:2.05},
+KRW:{name:"South Korean Won",flag:"🇰🇷",group:"Fiat",cup:0.22},
+MXN:{name:"Mexican Peso",flag:"🇲🇽",group:"Fiat",cup:17.5},
+NOK:{name:"Norwegian Krone",flag:"🇳🇴",group:"Fiat",cup:27.5},
+NZD:{name:"New Zealand Dollar",flag:"🇳🇿",group:"Fiat",cup:175},
+PLN:{name:"Polish Zloty",flag:"🇵🇱",group:"Fiat",cup:75},
+RUB:{name:"Russian Ruble",flag:"🇷🇺",group:"Fiat",cup:3.1},
+SAR:{name:"Saudi Riyal",flag:"🇸🇦",group:"Fiat",cup:80},
+SEK:{name:"Swedish Krona",flag:"🇸🇪",group:"Fiat",cup:28.5},
+SGD:{name:"Singapore Dollar",flag:"🇸🇬",group:"Fiat",cup:225},
+TRY:{name:"Turkish Lira",flag:"🇹🇷",group:"Fiat",cup:7.4},
+ZAR:{name:"South African Rand",flag:"🇿🇦",group:"Fiat",cup:16.5},
+
+BTC:{name:"Bitcoin",flag:"₿",group:"Crypto",cup:27000000},
+ETH:{name:"Ethereum",flag:"◆",group:"Crypto",cup:950000},
+DOGE:{name:"Dogecoin",flag:"Ð",group:"Crypto",cup:42},
+SOL:{name:"Solana",flag:"◎",group:"Crypto",cup:52000},
+USDT:{name:"Tether USD",flag:"₮",group:"Crypto",cup:300},
+
+GOLD:{name:"Gold (troy ounce)",flag:"🥇",group:"Metals",cup:900000},
+SILVER:{name:"Silver (troy ounce)",flag:"🥈",group:"Metals",cup:10500}
+};
+
 let lang="en";
-const fmt=n=>new Intl.NumberFormat(lang==="es"?"es-ES":"en-US",{maximumFractionDigits:4}).format(n);
-const from=document.getElementById("fromCurrency"),to=document.getElementById("toCurrency");
+
+const from=document.getElementById("fromCurrency");
+const to=document.getElementById("toCurrency");
+
+const fmt=n=>new Intl.NumberFormat(
+lang==="es"?"es-ES":"en-US",
+{maximumFractionDigits:6}
+).format(n);
+
 function fillCurrencyMenus(){
-  const codes=Object.keys(demoRates);
-  const options=codes.map(c=>`<option value="${c}">${flags[c]} ${c}</option>`).join("");
-  from.innerHTML=options;to.innerHTML=options;
-  from.value="USD";to.value="CUP";
+
+const groups=["Fiat","Crypto","Metals"];
+
+const options=groups.map(group=>{
+
+const label=group==="Fiat"
+?(lang==="es"?"Monedas":"Currencies")
+:group==="Crypto"
+?(lang==="es"?"Criptomonedas":"Cryptocurrencies")
+:(lang==="es"?"Metales":"Metals");
+
+return `<optgroup label="${label}">`+
+Object.keys(assets)
+.filter(code=>assets[code].group===group)
+.map(code=>`<option value="${code}">${assets[code].flag} ${code} — ${assets[code].name}</option>`)
+.join("")+
+"</optgroup>";
+
+}).join("");
+
+from.innerHTML=options;
+to.innerHTML=options;
+
+from.value="USD";
+to.value="CUP";
 }
+
 function render(){
-  const fromCode=from.value,toCode=to.value;
-  const amount=Math.max(0,Number(document.getElementById("amount").value)||0);
-  const rate=demoRates[fromCode]/demoRates[toCode];
-  document.getElementById("result").value=fmt(amount*rate)+" "+toCode;
-  const rateText=fmt(rate);
-  document.getElementById("rateNote").textContent=(lang==="es"?"Tasa de demostración: 1 "+fromCode+" = "+rateText+" "+toCode+" · No es una cotización en vivo":"Demo rate: 1 "+fromCode+" = "+rateText+" "+toCode+" · Not a live exchange quote");
-  document.getElementById("rateGrid").innerHTML=Object.keys(demoRates).filter(c=>c!=="CUP").map(c=>`<div class="rate-card"><div class="currency">${flags[c]} ${c} · ${names[c]}</div><div class="rate">${fmt(demoRates[c])} CUP</div><div class="rate-caption">${lang==="es"?"por 1 "+c:"per 1 "+c}</div></div>`).join("");
+
+const a=from.value;
+const b=to.value;
+
+const amount=Math.max(
+0,
+Number(document.getElementById("amount").value)||0
+);
+
+const rate=assets[a].cup/assets[b].cup;
+const converted=amount*rate;
+
+const output=fmt(converted)+" "+b;
+
+document.getElementById("result").value=output;
+document.getElementById("bigResult").textContent=output;
+
+document.getElementById("rateNote").textContent=
+lang==="es"
+?`Ejemplo: 1 ${a} = ${fmt(rate)} ${b}. No es una cotización en vivo.`
+:`Example: 1 ${a} = ${fmt(rate)} ${b}. Not a live quote.`;
+
+document.getElementById("rateGrid").innerHTML=
+Object.keys(assets)
+.filter(c=>c!=="CUP")
+.map(c=>`
+<article class="rate-card">
+<div class="currency">${assets[c].flag} ${c} · ${assets[c].name}</div>
+<div class="rate">${fmt(assets[c].cup)} CUP</div>
+<div class="rate-caption">
+${lang==="es"?"por 1 "+c:"per 1 "+c} · ${assets[c].group}
+</div>
+</article>
+`).join("");
+
 }
+
 document.getElementById("amount").addEventListener("input",render);
-from.addEventListener("change",render);to.addEventListener("change",render);
-document.getElementById("swapBtn").addEventListener("click",()=>{const oldFrom=from.value;from.value=to.value;to.value=oldFrom;render();});
-document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="en"?"es":"en";document.documentElement.lang=lang;document.getElementById("langBtn").textContent=lang==="en"?"ES":"EN";document.querySelectorAll("[data-en]").forEach(el=>el.textContent=el.dataset[lang]);render();});
-document.getElementById("year").textContent=new Date().getFullYear();
-fillCurrencyMenus();render();
+from.addEventListener("change",render);
+to.addEventListener("change",render);
+
+document.getElementById("swapBtn").addEventListener("click",()=>{
+const old=from.value;
+from.value=to.value;
+to.value=old;
+render();
+});
+
+document.getElementById("langBtn").addEventListener("click",()=>{
+
+lang=lang==="en"?"es":"en";
+document.documentElement.lang=lang;
+
+document.getElementById("langBtn").textContent=
+lang==="en"?"ES":"EN";
+
+document.querySelectorAll("[data-en]").forEach(el=>{
+el.textContent=el.dataset[lang];
+});
+
+const currentFrom=from.value;
+const currentTo=to.value;
+
+fillCurrencyMenus();
+
+from.value=currentFrom;
+to.value=currentTo;
+
+render();
+
+});
+
+document.getElementById("year").textContent=
+new Date().getFullYear();
+
+fillCurrencyMenus();
+render();
+
 </script>
-</body></html>
+</body>
+</html>
